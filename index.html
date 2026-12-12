@@ -1,104 +1,321 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<style type="text/css">
-body{
-    background-color:black;
-}
-img{
-  width:180px;
-  height:180px;
-  border-radius:50%;
-  display:block;
-  margin:20px auto;
-  object-fit:cover;
-  object-position:center 20%;
-}
-header{
-background-color:#0f172a;
-padding:5px;
-
-}
-h5{
-color:white;
-font-style:serif;
-font-weight:100px;
-}
-a{
-color:white;
-}
-h3{
-color:white;
-line-height:1px;
-}
-span{
-  color:#9073E7;
-}
-h1, h2, h3, h4, h5, button{
- margin:  !important;
-    padding: 5px !important;
-    line-height: 1.0 !important;
-    align:center;}
-    
-    
-    h1, h2, h3, h4, h5, button{
-    margin:10px;
-    line-height: 1.0 !important;
-    
-}
-nav {
-  display: flex;
-  gap: 20px; /* Is value ko badha kar aap space aur zyada kar sakte hain */
-}
-
-.button{
-background-color:#9073E7;
-border-radius:5px;
-width:90%;
-height:50px;
-color:white;
-font-size:large;
-}
-.contact{
-color:white;
-background-color:black;
-border-radius:5px;
-width:90%;
-height:50px;
-font-size:large;
-}
-
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090510">
+<title>My Birthday Surprise 💗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at top,#32152f,#100918 60%,#07050b);color:white;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffd9f0;box-shadow:0 0 9px #ff8acb;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.screen{display:none;min-height:100svh;padding:35px 18px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;z-index:1}
+.screen.active{display:flex;animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tag{font:10px Arial,sans-serif;letter-spacing:4px;color:#e6a6ce;margin-bottom:20px}
+h1{font-size:clamp(35px,9vw,62px);font-weight:normal;line-height:1.15;color:#ffe1f0;text-shadow:0 0 25px #ff69b555}
+p{font:14px/1.8 Arial,sans-serif;color:#d8c8d8;max-width:440px;margin:9px auto}
+.btn{border:0;border-radius:40px;padding:15px 27px;margin:20px 5px 5px;background:linear-gradient(110deg,#f34da5,#9654e8);color:white;font:bold 11px Arial,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 0 25px #e84b9e55}
+.btn.secondary{background:transparent;border:1px solid #bd7caa;box-shadow:none}
+.heart{font-size:55px;margin:15px;filter:drop-shadow(0 0 15px #ff5eab)}
+.music{position:fixed;right:12px;top:12px;z-index:10;background:#211327;color:#ffd1e9;border:1px solid #815276;border-radius:30px;padding:10px 14px;cursor:pointer}
+.password-box{width:min(100%,350px);padding:25px;border:1px solid #71476c;border-radius:20px;background:#211527}
+.password-box input{width:100%;padding:14px;border-radius:30px;border:1px solid #956b91;background:#100b16;color:white;text-align:center;margin-top:20px;outline:none}
+#error{color:#ff9abf;font:12px Arial,sans-serif;margin-top:12px}
+.gift{position:relative;width:150px;height:130px;margin:35px auto 15px;filter:drop-shadow(0 0 20px #e45ba866)}
+.gift-box{position:absolute;bottom:0;left:12px;width:126px;height:85px;background:#54264d;border:2px solid #f58bc8;border-radius:5px}
+.gift-lid{position:absolute;top:22px;left:3px;width:144px;height:25px;background:linear-gradient(90deg,#ff91cb,#b85be7);border-radius:5px;z-index:2}
+.gift-ribbon{position:absolute;left:69px;top:22px;width:14px;height:108px;background:#ffb5db;z-index:3}
+.gift-bow{position:absolute;top:0;left:51px;width:50px;height:27px;border:6px solid #ffacd6;border-radius:50%;z-index:4}
+.cake{font-size:120px;margin:20px;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.note{width:min(100%,460px);text-align:left;padding:26px 23px;background:linear-gradient(145deg,#302333,#17111c);border:1px solid #86516f;border-radius:20px;box-shadow:0 15px 40px #0008}
+.note .dear{font-size:24px;font-style:italic;color:#ffc0dc;margin-bottom:17px}
+.note p{font-size:13px;margin:13px 0;max-width:none;line-height:1.9}
+.signature{text-align:right!important;color:#ffb9d9!important;font-style:italic}
+.traits{width:min(100%,430px);display:grid;gap:12px;margin:20px auto}
+.trait{padding:18px;text-align:left;border:1px solid #62435c;border-radius:17px;background:#211727}
+.trait strong{display:block;color:#ffd0e5;font-size:19px;font-weight:normal;margin-bottom:6px}
+.trait span{font:12px Arial,sans-serif;color:#d2c0d0}
+.balloons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:30px auto;width:min(100%,400px)}
+.balloon{width:57px;height:78px;border:0;border-radius:50%;cursor:pointer;position:relative;animation:float 2s infinite alternate}
+.balloon:nth-child(1){background:#f66db7}
+.balloon:nth-child(2){background:#f6a5c9;animation-delay:.2s}
+.balloon:nth-child(3){background:#a76be8;animation-delay:.4s}
+.balloon:nth-child(4){background:#ffd078;animation-delay:.6s}
+.balloon:nth-child(5){background:#e94e91;animation-delay:.8s}
+.balloon:after{content:"";position:absolute;left:50%;bottom:-17px;height:20px;border-left:1px solid #e8b5d7}
+.balloon.popped{visibility:hidden}
+@keyframes float{to{transform:translateY(-10px) rotate(4deg)}}
+.counter{font:12px Arial,sans-serif;letter-spacing:3px;color:#ffb8d9}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.confetti-piece{position:absolute;top:-15px;width:7px;height:12px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 </style>
-
 </head>
 <body>
-<header>
-<a href="#" class="logo" style="color:#9073E7; font-family:cooper;">DS</a>
 
-<nav>
-<a href="" ></a>
-<a href="#" class="active" style="color:#9073E7;">Home</a>
-<a href="file:///storage/emulated/0/Myweb/about.html">About</a>
-<a href="/storage/emulated/0/Myweb/skilll.html" >Skills</a>
-<a href="/storage/emulated/0/Myweb/projecti.html">Projects</a>
-<a href="contact.html" >Contact</a>
-</nav>
-</header>
-<section class="home">
-<div class="home-img">
-<img src="img.jpg" alt="" width="180">
-</div>
-<div class="home-content" style="margin:10px;">
-<h3>Hi,I'm</h3>
-<h1><span>Divya Singh</span></h1>
-<h4 style="color:white; line-height:1;">Web Developer</h4>
-<h5>I create beautiful, responsive and
-user-friendly websites. </h5>
-<button class="button"><a href="/storage/emulated/0/Myweb/projecti.html" style="text-decoration:none;">"View Project</button><br>
-<button class="contact"><a href="/storage/emulated/0/Myweb/contact.html" style="text-decoration:none;">Contact Me</button>
+<div id="stars"></div>
+<div id="confetti"></div>
+<button class="music" id="musicBtn">♫ Music</button>
+<audio id="music" loop src="music.mp3"></audio>
 
+<!-- PASSWORD -->
+<section class="screen active" id="passwordScreen">
+ <div class="tag">A PRIVATE LITTLE SURPRISE</div>
+ <div class="heart">🔐</div>
+ <h1>Just For You</h1>
+ <p>This little surprise is waiting behind a secret code. 💗</p>
+ <div class="password-box">
+  <input type="password" id="passwordInput" placeholder="Enter password">
+  <button class="btn" id="unlockBtn">UNLOCK MY SURPRISE 🔓</button>
+  <div id="error"></div>
+ </div>
+</section>
 
+<!-- INTRO -->
+<section class="screen" id="screen1">
+ <div class="tag">A LITTLE SURPRISE IS WAITING</div>
+ <div class="heart">💗</div>
+ <h1>Hey... 👀</h1>
+ <p>Someone has a little surprise for you...</p>
+ <p>But first... promise me you'll explore everything. 🥺❤️</p>
+ <button class="btn" data-next="screen2">OPEN MY SURPRISE ✨</button>
+</section>
 
+<!-- GIFT -->
+<section class="screen" id="screen2">
+ <div class="tag">A LITTLE GIFT, JUST FOR YOU</div>
+ <p>A little something made with love. 🥺❤️</p>
+ <h1>This one's specially for you 🎁</h1>
+ <div class="gift">
+  <div class="gift-bow"></div>
+  <div class="gift-lid"></div>
+  <div class="gift-box"></div>
+  <div class="gift-ribbon"></div>
+ </div>
+ <button class="btn" data-next="screen3">UNWRAP IT 🎀</button>
+</section>
+
+<!-- BIRTHDAY -->
+<section class="screen" id="screen3">
+ <div class="tag">TODAY IS YOUR DAY</div>
+ <div class="cake">🎂</div>
+ <div class="tag">HAPPY BIRTHDAY</div>
+ <h1>💗</h1>
+ <p>May this year give you more reasons to smile. ❤️</p>
+ <button class="btn" id="wishBtn">MAKE A WISH 🕯️</button>
+</section>
+
+<!-- LITTLE MEMORIES WITHOUT PHOTOS -->
+<section class="screen" id="screen4">
+ <div class="tag">LITTLE THINGS I LOVE</div>
+ <h1>Little Memories 💗</h1>
+ <p>Some moments stay in the heart forever.</p>
+ <div class="traits">
+  <div class="trait"><strong>That Smile ❤️</strong><span>One smile that makes everything better.</span></div>
+  <div class="trait"><strong>Beautiful Moments ✨</strong><span>Every little moment becomes special.</span></div>
+  <div class="trait"><strong>My Favourite Person 🥺</strong><span>Someone who makes life feel sweeter.</span></div>
+  <div class="trait"><strong>Our Little World 🌙</strong><span>A thousand feelings, one beautiful connection.</span></div>
+ </div>
+ <button class="btn" data-next="screen5">NEXT SURPRISE →</button>
+</section>
+
+<!-- LETTER INTRO -->
+<section class="screen" id="screen5">
+ <div class="tag">A MESSAGE FROM MY HEART</div>
+ <h1>You have one unread message 💌</h1>
+ <div class="heart">💌</div>
+ <p>There is something I want you to know...</p>
+ <button class="btn" data-next="screen6">OPEN MY LETTER</button>
+</section>
+
+<!-- ROMANTIC LOVE LETTER -->
+<section class="screen" id="screen6">
+ <div class="tag">A LETTER FOR MY FAVOURITE GIRL</div>
+ <h1>To My Love 💗</h1>
+ <article class="note">
+  <div class="dear">My Dearest Love, ❤️</div>
+
+  <p>I don't know how to put all my feelings into words, but I want you to know how special you are to me.</p>
+
+  <p>You are not just a part of my life; you are one of the most beautiful reasons behind my happiness. Your smile makes my day brighter, your presence makes everything feel better, and even the smallest moments with you become unforgettable.</p>
+
+  <p>I may not be perfect, and I may not always find the right words, but one thing is certain: you mean so much to me. I want to be there for your happy days, your difficult days, your silly moments and all the little things in between.</p>
+
+  <p>On your birthday, I wish you endless happiness, beautiful opportunities, good health and every little dream your heart wishes for.</p>
+
+  <p>Never stop smiling, never doubt your worth, and never forget how precious you are.</p>
+
+  <p>Thank you for being you. Thank you for making ordinary moments feel magical.</p>
+
+  <p>Happy Birthday, my love. I hope life gives you all the beautiful things you deserve. ❤️</p>
+
+  <p class="signature">Forever yours, with all my love. 💗</p>
+ </article>
+ <button class="btn" data-next="screen7">ONE MORE THING 💕</button>
+</section>
+
+<!-- EXTRA MESSAGES -->
+<section class="screen" id="screen7">
+ <div class="tag">A FEW THINGS I ADORE ABOUT YOU</div>
+ <h1>Just So You Know...</h1>
+ <div class="traits">
+  <div class="trait"><strong>Your Smile ❤️</strong><span>My favourite little sunshine.</span></div>
+  <div class="trait"><strong>Your Heart 💗</strong><span>Rare, genuine and beautiful.</span></div>
+  <div class="trait"><strong>Your Vibe 🌙</strong><span>There is nobody quite like you.</span></div>
+  <div class="trait"><strong>You, Always 🥺</strong><span>Simply my favourite person.</span></div>
+ </div>
+ <button class="btn" data-next="screen8">NEXT SURPRISE 🎈</button>
+</section>
+
+<!-- BALLOON GAME -->
+<section class="screen" id="screen8">
+ <div class="tag">A LITTLE BIRTHDAY GAME</div>
+ <h1>Pop 5 balloons to unlock your surprise 🎈</h1>
+ <div class="counter"><span id="count">0</span> / 5</div>
+ <div class="balloons">
+  <button class="balloon" aria-label="Balloon 1"></button>
+  <button class="balloon" aria-label="Balloon 2"></button>
+  <button class="balloon" aria-label="Balloon 3"></button>
+  <button class="balloon" aria-label="Balloon 4"></button>
+  <button class="balloon" aria-label="Balloon 5"></button>
+ </div>
+ <p id="gameMessage">Tap all five balloons to unlock your surprise.</p>
+ <button class="btn" id="gameNext" hidden data-next="screen9">SURPRISE UNLOCKED 🔓</button>
+</section>
+
+<!-- UNLOCKED -->
+<section class="screen" id="screen9">
+ <div class="tag">ONE LAST THING...</div>
+ <div class="heart">✨</div>
+ <h1>Unforgettable ❤️</h1>
+ <p>Some moments are too precious to forget.</p>
+ <div class="traits">
+  <div class="trait"><strong>That Crazy Moment 😂</strong><span>No explanation needed. Just memories.</span></div>
+  <div class="trait"><strong>Our Little World 💗</strong><span>Full of smiles, love and beautiful memories.</span></div>
+  <div class="trait"><strong>Today 🎂</strong><span>Your birthday — and it's only getting better from here.</span></div>
+ </div>
+ <button class="btn" data-next="screen10">THE FINAL SURPRISE 💗</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="screen10">
+ <div class="tag">MADE WITH LOVE</div>
+ <div class="heart">💗</div>
+ <h1>HAPPY BIRTHDAY, MY LOVE!</h1>
+ <p>You deserve all the happiness in the world. ✨</p>
+ <p>May your life always be filled with love, laughter and countless reasons to smile.</p>
+ <div style="font-size:65px;margin:20px">🌷💝🌙</div>
+ <h2>You are special. Always remember that. ❤️</h2>
+ <p class="small">THIS LITTLE SURPRISE WAS MADE ESPECIALLY FOR YOU.</p>
+ <button class="btn secondary" id="restartBtn">↻ WATCH AGAIN</button>
+</section>
+
+<script>
+/* CHANGE YOUR PASSWORD HERE */
+const PASSWORD="1234";
+
+/* STARS */
+const stars=document.getElementById("stars");
+for(let i=0;i<90;i++){
+ const s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ stars.appendChild(s);
+}
+
+/* NAVIGATION */
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-next]").forEach(btn=>{
+ btn.addEventListener("click",()=>showScreen(btn.dataset.next));
+});
+
+/* PASSWORD */
+function unlock(){
+ const value=document.getElementById("passwordInput").value;
+ if(value===PASSWORD){
+  document.getElementById("error").textContent="";
+  showScreen("screen1");
+ }else{
+  document.getElementById("error").textContent="Wrong password! Try again. 💗";
+ }
+}
+document.getElementById("unlockBtn").addEventListener("click",unlock);
+document.getElementById("passwordInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
+
+/* CONFETTI */
+function confettiBurst(){
+ const area=document.getElementById("confetti");
+ for(let i=0;i<65;i++){
+  const c=document.createElement("i");
+  c.className="confetti-piece";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=["#ff75bd","#f5c3dd","#a76ce8","#ffd37d"][i%4];
+  c.style.animationDuration=(2+Math.random()*2)+"s";
+  area.appendChild(c);
+  setTimeout(()=>c.remove(),4200);
+ }
+}
+document.getElementById("wishBtn").addEventListener("click",()=>{
+ confettiBurst();
+ showScreen("screen4");
+});
+
+/* BALLOON GAME */
+let popped=0;
+const balloons=document.querySelectorAll(".balloon");
+balloons.forEach(b=>{
+ b.addEventListener("click",()=>{
+  if(b.classList.contains("popped"))return;
+  b.classList.add("popped");
+  popped++;
+  document.getElementById("count").textContent=popped;
+  if(popped===5){
+   document.getElementById("gameMessage").textContent="You did it! Your surprise is ready. ❤️";
+   document.getElementById("gameNext").hidden=false;
+   confettiBurst();
+  }
+ });
+});
+
+/* MUSIC */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+ if(music.paused){
+  try{
+   await music.play();
+   musicBtn.textContent="♫ Playing";
+  }catch(e){
+   musicBtn.textContent="Add music.mp3";
+  }
+ }else{
+  music.pause();
+  musicBtn.textContent="♫ Music";
+ }
+});
+
+/* RESTART */
+document.getElementById("restartBtn").addEventListener("click",()=>{
+ popped=0;
+ document.getElementById("count").textContent="0";
+ balloons.forEach(b=>b.classList.remove("popped"));
+ document.getElementById("gameNext").hidden=true;
+ document.getElementById("gameMessage").textContent="Tap all five balloons to unlock your surprise.";
+ showScreen("passwordScreen");
+});
+</script>
 </body>
-</html>>
+</html>
