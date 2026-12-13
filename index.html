@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER — Modern Clothing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <button class="menu-button" aria-label="Open menu"><span></span><span></span></button>
+      <a class="brand" href="#">ATELIER</a>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchButton" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="cart-button">Bag <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Spring / Summer 2026</p>
+          <h1>Quiet form.<br /><em>Bold presence.</em></h1>
+          <p class="intro">Modern essentials shaped with intention. Natural fabrics, considered silhouettes, and a palette made for now.</p>
+          <a class="primary-button" href="#collection">Explore collection <span>↗</span></a>
+        </div>
+        <div class="hero-visual" aria-label="Featured clothing showcase">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="model-stage" id="modelStage">
+            <div class="model-shadow"></div>
+            <div class="model">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=88" alt="Model in a structured neutral outfit" />
+            </div>
+          </div>
+          <div class="hero-label"><span>01</span><p>Structured linen<br />collection</p></div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Brand values">
+        <div class="ticker-track">
+          <span>Natural fabrics</span><b>•</b><span>Limited editions</span><b>•</b><span>Designed with care</span><b>•</b>
+          <span>Natural fabrics</span><b>•</b><span>Limited editions</span><b>•</b><span>Designed with care</span><b>•</b>
+        </div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="section-heading">
+          <div><p class="eyebrow">The new edit</p><h2>Core silhouettes</h2></div>
+          <div class="slider-controls">
+            <button id="prevProduct" aria-label="Previous products">←</button>
+            <button id="nextProduct" aria-label="Next products">→</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card">
+            <a class="product-image" href="#">
+              <span class="tag">New</span>
+              <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=88" alt="Woman in a beige linen blazer" />
+            </a>
+            <div class="product-info">
+              <div><h3>Sculpted Linen Blazer</h3><p>Sand / Natural</p></div>
+              <div class="product-action"><strong>$220</strong><button class="add-button" aria-label="Add blazer to bag">+</button></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <a class="product-image" href="#">
+              <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=88" alt="Woman wearing an elegant black dress" />
+            </a>
+            <div class="product-info">
+              <div><h3>Draped Evening Dress</h3><p>Ink / Black</p></div>
+              <div class="product-action"><strong>$340</strong><button class="add-button" aria-label="Add dress to bag">+</button></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <a class="product-image" href="#">
+              <span class="tag">Limited</span>
+              <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=88" alt="Neutral clothing collection" />
+            </a>
+            <div class="product-info">
+              <div><h3>Relaxed Utility Shirt</h3><p>Stone / Cotton</p></div>
+              <div class="product-action"><strong>$160</strong><button class="add-button" aria-label="Add shirt to bag">+</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="editorial">
+        <div class="editorial-image">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=88" alt="Fashion editorial in warm light" />
+        </div>
+        <div class="editorial-copy">
+          <p class="eyebrow">Our philosophy</p>
+          <h2>Less, but<br /><em>exceptional.</em></h2>
+          <p>We create seasonless pieces that feel current without chasing moments. Fewer garments, more possibility.</p>
+          <a href="#" class="text-link">Discover our story <span>→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#">ATELIER</a>
+      <p>Modern clothing. Considered by nature.</p>
+      <a href="#collection">Shop collection</a>
+    </footer>
+
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <button id="closeSearch" aria-label="Close search">×</button>
+      <label for="searchInput">What are you looking for?</label>
+      <input id="searchInput" type="search" placeholder="Search the collection" />
+    </div>
+    <div class="toast" id="toast">Added to bag</div>
+    <script src="script.js"></script>
+  </body>
+</html>
